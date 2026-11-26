@@ -1,7 +1,5 @@
-CENTRUM SZKOLEŃ 0.2 — PROTOTYP TESTOWY
-Nowe: edycja szkoleń, statusy, kalendarz miesięczny, moduły i przypisanie sprzętu, wyliczanie braków.
-Przed aktualizacją wykonaj eksport kopii JSON z wersji 0.1.
-Wgraj wszystkie pliki z ZIP do głównego folderu repozytorium GitHub Pages, zastępując istniejące.
-Po wdrożeniu odśwież Safari. Dane są przechowywane lokalnie pod tym samym kluczem co w 0.1.
-Nie używaj rzeczywistych danych osobowych — wersja testowa bez uwierzytelniania.
-UWAGA: Wymagania sprzętowe z wielu modułów są sumowane; brak rezerwacji sprzętu między terminami, rozliczania zużycia, PDF i certyfikatów.
+CENTRUM SZKOLEŃ 0.3 — PROTOTYP TESTOWY
+Zmiany: dynamiczne pola sprzętu (stałe / na N kursantów), kopiowanie modułów, kolejność modułów w szkoleniu, maksimum zapotrzebowania sprzętu wielokrotnego użytku, sumowanie materiałów zużywalnych, ostrzeganie o konfliktach sprzętowych między szkoleniami, lista pakowania.
+Uwaga: lista pakowania jest tymczasowa (zaznaczenia nie są zapisywane). Konflikty liczone na podstawie sumy czasów modułów, bez czasu dojazdu i przygotowania. Dotychczasowe wpisy 'na uczestników' interpretowane są jak 1 sztuka na dawną wartość N kursantów.
+Przed wgraniem: wyeksportuj kopię JSON w starej aplikacji. Zastąp sześć plików w repozytorium GitHub Pages. Nie usuwaj danych przeglądarki.
+Dane lokalne zachowują klucz firstaid-pwa-v01. Nie wprowadzaj rzeczywistych danych osobowych do prototypu.
