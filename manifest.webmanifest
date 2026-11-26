@@ -1,0 +1,1 @@
+{"name": "Centrum Szkoleń — prototyp", "short_name": "Szkolenia", "start_url": "./index.html", "scope": "./", "display": "standalone", "background_color": "#f4f7fa", "theme_color": "#123a5b", "icons": [{"src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"}]}
