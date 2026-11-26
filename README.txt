@@ -1,1 +1,7 @@
-PROTOTYP 0.1 — CENTRUM SZKOLEŃ\n\n1. Rozpakuj ZIP.\n2. Umieść wszystkie pliki razem na hostingu HTTPS (np. GitHub Pages). Samo otwarcie index.html z aplikacji Pliki nie zapewnia instalacji PWA ani pracy offline.\n3. Otwórz adres HTTPS w Safari na iPhonie, wybierz Udostępnij → Dodaj do ekranu początkowego.\n4. Otwórz aplikację online przynajmniej raz, aby pobrać zasoby do pamięci offline.\n5. Testuj fikcyjne szkolenia, harmonogram, szablony, sprzęt oraz eksport i import JSON.\n\nUWAGA: To wersja demonstracyjna bez uwierzytelniania i bez ochrony danych osobowych. Nie wprowadzaj prawdziwych danych kursantów. Lokalna pamięć przeglądarki może zostać usunięta. Rób kopie zapasowe poza aplikacją.\n\nNIE MA JESZCZE: PDF, certyfikatów, zaawansowanych raportów, synchronizacji, edycji istniejących wpisów, logotypów.\n
+CENTRUM SZKOLEŃ 0.2 — PROTOTYP TESTOWY
+Nowe: edycja szkoleń, statusy, kalendarz miesięczny, moduły i przypisanie sprzętu, wyliczanie braków.
+Przed aktualizacją wykonaj eksport kopii JSON z wersji 0.1.
+Wgraj wszystkie pliki z ZIP do głównego folderu repozytorium GitHub Pages, zastępując istniejące.
+Po wdrożeniu odśwież Safari. Dane są przechowywane lokalnie pod tym samym kluczem co w 0.1.
+Nie używaj rzeczywistych danych osobowych — wersja testowa bez uwierzytelniania.
+UWAGA: Wymagania sprzętowe z wielu modułów są sumowane; brak rezerwacji sprzętu między terminami, rozliczania zużycia, PDF i certyfikatów.
