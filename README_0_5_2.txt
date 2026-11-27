@@ -1,0 +1,4 @@
+Centrum Szkoleń 0.5.2 — częściowa wersja testowa, na bazie przesłanej 0.5.
+Wprowadzono: grupy i sortowanie sprzętu, edycję ilości z listy, przelicznik kursantów w magazynie, usuwanie z ostrzeżeniem i opcją stanu zero, docelowy czas modułu z ostrzeżeniem na liście potrzeb, pola czasu zakończenia i dziennych godzin eventu, uwzględnianie przedziałów w wykrywaniu kolizji, odświeżenie cache.
+NIE WDROŻONO jeszcze: niezależnych harmonogramów grup i rotacji instruktorów, pierwszeństwa rezerwacji dla pierwszego wydarzenia, pełnej logiki tur z liczbą kursantów na stanowisko oraz wyboru domyślnego przelicznika magazynu w module. Nie traktować tej paczki jako pełnej 0.5.2.
+WAŻNE: źródłowa paczka to wersja 0.5, nie poprawiona 0.5.1. Przed podmianą wykonaj kopię JSON i kopię aktualnych plików aplikacji. Testuj na osobnej kopii wdrożenia, nie na produkcyjnych danych.
