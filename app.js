@@ -6,7 +6,19 @@ const $=id=>document.getElementById(id), uid=()=>crypto.randomUUID(), E=s=>Strin
 const labels={tentative:'Planowane',confirmed:'Potwierdzone',completed:'Zakończone',cancelled:'Odwołane'};
 let page='home',editPoints=[],editExtras=[],editStations={},editTemplateModules=[],month=new Date();month.setDate(1);
 function persist(){localStorage.setItem(KEY,JSON.stringify(db));render()}
-function go(id){page=id;document.querySelectorAll('main section').forEach(s=>s.classList.toggle('hidden',s.id!==id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));render();scrollTo(0,0)}
+function go(id){
+ const target=document.getElementById(id);
+ if(!target||!target.matches('main section'))return;
+ page=id;
+ document.querySelectorAll('main section').forEach(section=>section.classList.toggle('hidden',section!==target));
+ document.querySelectorAll('.nav button').forEach(button=>button.classList.toggle('active',button.dataset.tab===id));
+ try{render()}catch(error){console.error('Błąd odświeżania widoku:',error)}
+ try{window.scrollTo(0,0)}catch(error){console.warn('Przewijanie niedostępne:',error)}
+}
+document.querySelector('.nav').addEventListener('click',event=>{
+ const button=event.target.closest('button[data-tab]');
+ if(button){event.preventDefault();go(button.dataset.tab)}
+});
 function arr(a,f){return a.length?a.map(f).join(''):'<p class="muted">Brak wpisów.</p>'}
 function getM(id){return db.modules.find(x=>x.id===id)}
 function getT(id){return db.trainings.find(x=>x.id===id)}
@@ -67,4 +79,8 @@ $('settlementForm').onsubmit=e=>{e.preventDefault();let t=getT($('settlementId')
 function backup(){let blob=new Blob([JSON.stringify({format:'firstaid-pwa-v01',data:db},null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='centrum_szkolen_kopia_05.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
 $('importFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let v=JSON.parse(await f.text());if(v.format!=='firstaid-pwa-v01'||!v.data||!['trainings','templates','equipment','modules'].every(k=>Array.isArray(v.data[k])))throw Error('Nieprawidłowy format');if(confirm('Zastąpić wszystkie bieżące dane kopią?')){db={...fresh(),...v.data};persist();alert('Kopia przywrócona')}}catch(err){alert('Błąd: '+err.message)}e.target.value=''};
 function resetData(){if(confirm('Usunąć wszystkie dane?')){db=fresh();persist()}}
-editModule(null);editTemplate(null);editTraining(null);go('home');if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+for(const init of [()=>editModule(null),()=>editTemplate(null),()=>editTraining(null)]){
+ try{init()}catch(error){console.error('Błąd inicjalizacji formularza:',error)}
+}
+go('home');
+if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js?v=051').catch(console.warn);
