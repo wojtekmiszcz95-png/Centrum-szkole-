@@ -1,0 +1,1 @@
+Centrum Szkoleń 0.5.3 — wersja testowa. Zmiany: dwustopniowe usuwanie, stan zero, przelicznik magazynowy, harmonogram dzienny, grupy i rotacje. Testuj na kopii po eksporcie JSON. Nie przeprowadzono testów przeglądarkowych. Planowanie grup wymaga ręcznego przypisania etapów.
